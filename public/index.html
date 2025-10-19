@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Quaicoe Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .head-card {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .head-center h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .head-center span {
+            color: #fdbb2d;
+        }
+        
+        .image-card {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 40px;
+        }
+        
+        .image-center {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .image-center img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 50%;
+            border: 5px solid #fdbb2d;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .word-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .word-animinated-center {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .words-comes-go {
+            font-size: 1.2rem;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease forwards;
+            opacity: 0;
+        }
+        
+        .words-comes-go:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+        
+        .words-comes-go:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+        
+        .words-comes-go:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        
+        .words-comes-go:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+        
+        .words-comes-go:hover {
+            transform: translateY(-5px);
+            background-color: rgba(253, 187, 45, 0.2);
+        }
+        
+        .words-comes-go span {
+            color: #fdbb2d;
+            font-weight: bold;
+        }
+        
+        form {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .input-center {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        label {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        input, textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            width: 100%;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .button-center {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        button {
+            background-color: #fdbb2d;
+            color: #1a2a6c;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #1a2a6c;
+            color: #fdbb2d;
+            transform: scale(1.05);
+        }
+        
+        .cent {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        footer {
+            font-size: 1rem;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .image-card {
+                flex-direction: column;
+            }
+            
+            .head-center h1 {
+                font-size: 2rem;
+            }
+            
+            .words-comes-go {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="head-card">
+        <div class="head-center">
+            <h1>James Quaicoe Portfolio || <span>Hero Hero</span></h1>
+        </div>
+    </div>
+    
+    <div class="image-card">
+        <div class="image-center">
+            <!-- Replace with your actual image -->
+            <img src="herohero.jpg" alt="James Quaicoe" onerror="this.src='https://via.placeholder.com/350x350/1a2a6c/ffffff?text=James+Quaicoe'">
+        </div>
+        <div class="word-card">
+            <div class="word-animinated-center">
+                <h4 class="words-comes-go">James Quaicoe || <span>Hero Hero</span></h4>
+                <h4 class="words-comes-go">You can WhatsApp me on: <span>+233505166252</span></h4>
+                <h4 class="words-comes-go">Call me on: <span>+233547774821</span></h4>
+                <h4 class="words-comes-go">Let's be friends in developing the World through Technology</h4>
+                <h4 class="words-comes-go">Contact me to develop projects for you at competitive rates</h4>
+            </div>
+        </div>
+    </div>
+    
+    <form id="contactForm">
+        <div class="input-center">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        
+        <div class="button-center">
+            <button type="submit" id="submitBtn">Send Message</button>
+        </div>
+    </form>
+
+    <!-- API Test Section -->
+    <div style="background-color: rgba(0,0,0,0.7); padding: 20px; margin: 20px auto; width: 90%; max-width: 600px; border-radius: 15px;">
+        <h3 style="text-align: center; margin-bottom: 15px;">Test</h3>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+            <button onclick="testWordCount(500)">Test 500 words</button>
+            <button onclick="testWordCount(1500)">Test 1500 words</button>
+            <button onclick="getPortfolioData()">Get Portfolio Info</button>
+        </div>
+        <div id="apiResult" style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 8px; min-height: 50px;"></div>
+    </div>
+    
+    <div class="cent">
+        <div class="center">
+            <footer>&copy; James Portfolio 2025</footer>
+        </div>
+    </div>
+
+    <script>
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+            
+            try {
+                const response = await fetch('/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(result.message);
+                    document.getElementById('contactForm').reset();
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                alert('Error sending message: ' + error.message);
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // API test functions
+        async function testWordCount(wordCount) {
+            try {
+                const response = await fetch(`/api/message/${wordCount}`);
+                const data = await response.json();
+                document.getElementById('apiResult').textContent = data.message;
+            } catch (error) {
+                document.getElementById('apiResult').textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function getPortfolioData() {
+            try {
+                const response = await fetch('/api/portfolio');
+                const data = await response.json();
+                document.getElementById('apiResult').textContent = 
+                    `Name: ${data.name} (${data.nickname}) | Phone: ${data.phone} | Email: ${data.email}`;
+            } catch (error) {
+                document.getElementById('apiResult').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

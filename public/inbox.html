@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Inbox - James Quaicoe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header span {
+            color: #fdbb2d;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #fdbb2d;
+            color: #1a2a6c;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background-color: #1a2a6c;
+            color: #fdbb2d;
+            transform: scale(1.05);
+        }
+        
+        .inbox-messa {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fdbb2d;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 10px 20px;
+            background: rgba(253, 187, 45, 0.2);
+            border: 2px solid #fdbb2d;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: #fdbb2d;
+            color: #1a2a6c;
+        }
+        
+        .messages-container {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .message {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #fdbb2d;
+            transition: all 0.3s ease;
+        }
+        
+        .message.unread {
+            background: rgba(253, 187, 45, 0.1);
+            border-left: 4px solid #ff4444;
+        }
+        
+        .message:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .sender-info {
+            flex: 1;
+        }
+        
+        .sender-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #fdbb2d;
+        }
+        
+        .sender-email {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        .message-time {
+            color: #999;
+            font-size: 0.8rem;
+        }
+        
+        .message-content {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        
+        .message-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .mark-read {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .delete-btn {
+            background: #f44336;
+            color: white;
+        }
+        
+        .no-messages {
+            text-align: center;
+            padding: 40px;
+            color: #ccc;
+            font-size: 1.2rem;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+            
+            .message-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .message-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Message Inbox || <span>James Quaicoe</span></h1>
+        <p>View and manage messages from your portfolio</p>
+        <a href="/" class="back-button">← Back to Portfolio</a>
+    </div>
+    
+    <div class="inbox-messa">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalMessages">0</div>
+                <div>Total Messages</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="unreadMessages">0</div>
+                <div>Unread Messages</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="todayMessages">0</div>
+                <div>Today's Messages</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" onclick="loadMessages()">Refresh Messages</button>
+            <button class="control-btn" onclick="markAllAsRead()">Mark All as Read</button>
+            <button class="control-btn" onclick="exportMessages()">Export Messages</button>
+        </div>
+        
+        <div class="messages-container">
+            <div id="messagesList">
+                <div class="loading">Loading messages...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let messages = [];
+        
+        // Load messages when page loads
+        document.addEventListener('DOMContentLoaded', loadMessages);
+        
+        async function loadMessages() {
+            try {
+                document.getElementById('messagesList').innerHTML = '<div class="loading">Loading messages...</div>';
+                
+                const response = await fetch('/api/messages');
+                const result = await response.json();
+                
+                if (result.success) {
+                    messages = result.messages;
+                    displayMessages(messages);
+                    updateStats();
+                } else {
+                    throw new Error('Failed to load messages');
+                }
+            } catch (error) {
+                document.getElementById('messagesList').innerHTML = 
+                    '<div class="no-messages">Error loading messages: ' + error.message + '</div>';
+            }
+        }
+        
+        function displayMessages(messagesToDisplay) {
+            const messagesList = document.getElementById('messagesList');
+            
+            if (messagesToDisplay.length === 0) {
+                messagesList.innerHTML = '<div class="no-messages">No messages yet. Messages from your contact form will appear here.</div>';
+                return;
+            }
+            
+            messagesList.innerHTML = messagesToDisplay.map(message => `
+                <div class="message ${message.read ? '' : 'unread'}" data-id="${message.id}">
+                    <div class="message-header">
+                        <div class="sender-info">
+                            <div class="sender-name">${escapeHtml(message.name)}</div>
+                            <div class="sender-email">${escapeHtml(message.email)}</div>
+                        </div>
+                        <div class="message-time">${formatDate(message.timestamp)}</div>
+                    </div>
+                    <div class="message-content">${escapeHtml(message.message)}</div>
+                    <div class="message-actions">
+                        ${!message.read ? 
+                            `<button class="action-btn mark-read" onclick="markAsRead(${message.id})">Mark as Read</button>` : 
+                            ''
+                        }
+                        <button class="action-btn delete-btn" onclick="deleteMessage(${message.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        async function markAsRead(messageId) {
+            try {
+                const response = await fetch(`/api/messages/${messageId}/read`, {
+                    method: 'PUT'
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    loadMessages(); // Reload messages to update UI
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                alert('Error marking message as read: ' + error.message);
+            }
+        }
+        
+        async function markAllAsRead() {
+            if (!confirm('Mark all messages as read?')) return;
+            
+            try {
+                for (const message of messages) {
+                    if (!message.read) {
+                        await fetch(`/api/messages/${message.id}/read`, { method: 'PUT' });
+                    }
+                }
+                loadMessages(); // Reload messages to update UI
+            } catch (error) {
+                alert('Error marking all as read: ' + error.message);
+            }
+        }
+        
+        async function deleteMessage(messageId) {
+            if (!confirm('Are you sure you want to delete this message?')) return;
+            
+            try {
+                const response = await fetch(`/api/messages/${messageId}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    loadMessages(); // Reload messages to update UI
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                alert('Error deleting message: ' + error.message);
+            }
+        }
+        
+        function updateStats() {
+            const totalMessages = messages.length;
+            const unreadMessages = messages.filter(msg => !msg.read).length;
+            const today = new Date().toDateString();
+            const todayMessages = messages.filter(msg => 
+                new Date(msg.timestamp).toDateString() === today
+            ).length;
+            
+            document.getElementById('totalMessages').textContent = totalMessages;
+            document.getElementById('unreadMessages').textContent = unreadMessages;
+            document.getElementById('todayMessages').textContent = todayMessages;
+        }
+        
+        function exportMessages() {
+            const dataStr = JSON.stringify(messages, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `messages-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+        
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleString();
+        }
+        
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
